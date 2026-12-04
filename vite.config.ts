@@ -12,6 +12,11 @@ export default defineConfig({
 			adapter: adapter()
 		})
 	],
+	ssr: {
+		optimizeDeps: {
+			exclude: ['@sveltejs/kit', '@sveltejs/kit/internal']
+		}
+	},
 	test: {
 		environment: 'node',
 		include: ['src/**/*.test.ts']

@@ -1,4 +1,5 @@
-import { fail, redirect } from '@sveltejs/kit';
+import { fail } from '@sveltejs/kit';
+import { go } from '#lib/server/go.js';
 import type { D1Database, R2Bucket } from '@cloudflare/workers-types';
 import type { Actions, PageServerLoad } from './$types';
 import { applyEvent, currentProfile, loadRoom, saveSnapshot } from '#lib/server/sessions.js';
@@ -7,9 +8,9 @@ type Platform = { env?: { DB?: D1Database; BUCKET?: R2Bucket } } | undefined;
 
 export const load: PageServerLoad = async ({ cookies, params, platform }) => {
 	const db = platform?.env?.DB;
-	if (!db) redirect(303, '/');
+	if (!db) go('/');
 	const profile = await currentProfile(db, cookies);
-	if (!profile) redirect(303, '/');
+	if (!profile) go('/');
 	return loadRoom(db, profile, params.sessionId);
 };
 
@@ -23,7 +24,7 @@ async function event(
 	const db = platform?.env?.DB;
 	if (!db) return fail(500, { error: 'The database is not available.' });
 	const profile = await currentProfile(db, cookies);
-	if (!profile) redirect(303, '/');
+	if (!profile) go('/');
 	const result = await applyEvent(db, profile, sessionId, name, text);
 	if ('error' in result) return fail(400, { error: result.error });
 	return { ok: true };
@@ -43,7 +44,7 @@ export const actions: Actions = {
 		const bucket = platform?.env?.BUCKET;
 		if (!db || !bucket) return fail(500, { error: 'Storage is not available.' });
 		const profile = await currentProfile(db, cookies);
-		if (!profile) redirect(303, '/');
+		if (!profile) go('/');
 		const file = (await request.formData()).get('snapshot');
 		if (!(file instanceof File)) return fail(400, { error: 'The whiteboard snapshot was missing.' });
 		if (file.size > 1_500_000) return fail(400, { error: 'That snapshot is too large.' });
