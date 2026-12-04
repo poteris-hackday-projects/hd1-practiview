@@ -34,7 +34,7 @@ Secrets, including `OPENROUTER_API_KEY`, are read only in server code from `$app
 
 ## Database
 
-Migrations live in `migrations/` and are applied only to the local database:
+Migrations live in `migrations/`. Local commands apply them only to the local database:
 
 ```sh
 pnpm db:migrate:local
@@ -57,6 +57,8 @@ pnpm db:seed:local
 
 There is no `db:*:remote` script. That avoids a package script that could write to the live database by mistake.
 
+The deploy workflow still does not run migrations. On each new Worker isolate, the first request runs `CREATE TABLE IF NOT EXISTS` and the idempotent seed, including share rows, through the `DB` binding. Later requests in that isolate skip the work. This is how the live demo gets its tables without a change to the deploy workflow. It does not alter columns that already exist.
+
 ## Files
 
 Whiteboard snapshots and question images go in `BUCKET`. Session audio is not stored. The browser transcribes speech and speaks the AI Assessor's lines.
@@ -78,9 +80,9 @@ The interviewer returns JSON (`say`, `action`, `hint_level_used`, `safeguarding_
 
 Every screen that shows an interviewer says "AI Assessor".
 
-## What this phase leaves in place
+## What Phase 1 adds
 
-The home page is still the template's Plain English example. Bindings, `wrangler.jsonc`, and the deploy workflow are unchanged. Zod, Vitest, Playwright and the whiteboard library arrive with the phases that use them.
+The home page replaces the Plain English example with demo sign-in. Sam Okonkwo sees the shared AI Assessors. A practice session uses an illustrated avatar, browser speech, a whiteboard, and `MockLLMProvider`. Turns are stored in D1 and whiteboard snapshots in R2. OpenRouter is not called. Bindings, `wrangler.jsonc`, and the deploy workflow are unchanged.
 
 ## Later phases
 

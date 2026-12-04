@@ -162,3 +162,7 @@ INSERT OR IGNORE INTO assessor_questions (
 		1,
 		0
 	);
+
+INSERT OR IGNORE INTO assessor_shares (id, assessor_id, scope, mentee_id, link_token) VALUES
+	('share-cam-all', 'assessor-cam-eng', 'all_mentees', NULL, NULL),
+	('share-imp-all', 'assessor-imp-mech', 'all_mentees', NULL, NULL);

@@ -11,7 +11,9 @@ pnpm db:migrate:local
 pnpm db:seed:local
 ```
 
-`pnpm dev` is http://localhost:5173. `pnpm preview` is http://localhost:8787. The page in this phase is still the template's Plain English example. The practice session is a later phase.
+`pnpm dev` is http://localhost:5173. `pnpm preview` is http://localhost:8787. On Windows, run those commands as `pnpm.cmd dev` and `pnpm.cmd preview`.
+
+Open the dev site and choose **Try the demo**. That signs in as the made-up mentee Sam Okonkwo, with no email. The interviewer in this phase is a mock: it does not call OpenRouter. The first request also creates the local database tables if they are missing.
 
 The rest of this file is the hack-day template's own guide.
 
