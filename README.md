@@ -1,5 +1,20 @@
 # Charity Tools Hack Day starter
 
+## PractiView
+
+This repository is **PractiView**, an AI admissions-interview practice app for the hack day. The product spec is [`SPEC.md`](SPEC.md). How the app uses this template is [`docs/architecture.md`](docs/architecture.md).
+
+The database commands below talk only to the local D1 database under `.wrangler/`. They do not change the live app.
+
+```sh
+pnpm db:migrate:local
+pnpm db:seed:local
+```
+
+`pnpm dev` is http://localhost:5173. `pnpm preview` is http://localhost:8787. The page in this phase is still the template's Plain English example. The practice session is a later phase.
+
+The rest of this file is the hack-day template's own guide.
+
 Your project's app, made from the hack day template: [SvelteKit](https://svelte.dev/docs/kit) on
 [Cloudflare Workers](https://developers.cloudflare.com/workers/), with one working LLM call
 through [OpenRouter](https://openrouter.ai). Every push to `main` deploys it, and it's live at
